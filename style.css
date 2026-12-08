@@ -1,0 +1,461 @@
+:root,
+[data-bs-theme="light"] {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --card-sub: #eef2f8;
+    --tx: #0f172a;
+    --mut: #5b677d;
+    --bd: #d5dce8;
+    --c1: #2563eb;
+    --c2: #e11d48;
+    --c3: #16a34a;
+    --g-bg: #ffffff;
+    --g-grid: #e7ecf4;
+    --g-axis: #64748b;
+    --g-tick: #475569;
+    --res-ok-bg: rgba(22, 163, 74, 0.08);
+    --res-bad-bg: rgba(225, 29, 72, 0.08);
+}
+
+[data-bs-theme="dark"] {
+    --bg: #0b1120;
+    --card: #131c2e;
+    --card-sub: #1b2740;
+    --tx: #e8eef9;
+    --mut: #94a3b8;
+    --bd: #283652;
+    --c1: #60a5fa;
+    --c2: #fb7185;
+    --c3: #4ade80;
+    --g-bg: #0f172a;
+    --g-grid: #1e293b;
+    --g-axis: #94a3b8;
+    --g-tick: #cbd5e1;
+    --res-ok-bg: rgba(74, 222, 128, 0.1);
+    --res-bad-bg: rgba(251, 113, 133, 0.1);
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--tx);
+    min-height: 100vh;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.app-header {
+    border-bottom: 1px solid var(--bd);
+    background-color: var(--card);
+}
+
+.app-card {
+    background-color: var(--card);
+    border: 1px solid var(--bd);
+    border-radius: 0.9rem;
+}
+
+.app-card .card-header {
+    background-color: transparent;
+    border-bottom: 1px solid var(--bd);
+}
+
+.app-card .card-footer {
+    background-color: var(--card-sub);
+    border-top: 1px solid var(--bd);
+}
+
+/* Mode tabs */
+.mode-tabs .nav-link {
+    color: var(--mut);
+    background-color: var(--card-sub);
+    border: 1px solid var(--bd);
+    font-weight: 500;
+    border-radius: 0.65rem;
+    transition: all 0.15s ease;
+}
+
+.mode-tabs .nav-link:hover {
+    color: var(--tx);
+}
+
+.mode-tabs .nav-link.active {
+    background-color: var(--c1);
+    border-color: var(--c1);
+    color: #fff;
+}
+
+/* MathLive fields */
+math-field.math-input {
+    display: block;
+    width: 100%;
+    min-height: 50px;
+    padding: 6px 12px;
+    font-size: 1.2rem;
+    border-radius: 0.65rem;
+    border: 1.5px solid var(--bd);
+    background-color: var(--bg);
+    color: var(--tx);
+    --caret-color: var(--c1);
+    --selection-background-color: rgba(37, 99, 235, 0.22);
+    --contains-highlight-background-color: rgba(37, 99, 235, 0.1);
+    --placeholder-color: var(--mut);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+[data-bs-theme="dark"] math-field.math-input {
+    --selection-background-color: rgba(96, 165, 250, 0.28);
+    --contains-highlight-background-color: rgba(96, 165, 250, 0.14);
+}
+
+math-field.math-input:focus-within {
+    outline: none;
+    border-color: var(--c1);
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.18);
+}
+
+/* Sembunyikan ikon keyboard bawaan di dalam math-field karena sudah ada tombol #kb-btn */
+math-field.math-input::part(virtual-keyboard-toggle) {
+    display: none !important;
+}
+
+/* MathLive Virtual Keyboard Theme */
+body {
+    --keyboard-zindex: 1060;
+    --keyboard-accent-color: var(--c1);
+}
+
+[data-bs-theme="light"] {
+    --keyboard-background: #e9eef6;
+    --keyboard-border: #cbd5e1;
+    --keyboard-toolbar-background: #dde5f1;
+    --keyboard-toolbar-background-hover: #cfd9e8;
+    --keyboard-toolbar-background-selected: #ffffff;
+    --keyboard-toolbar-text: #334155;
+    --keyboard-toolbar-text-active: #0f172a;
+    --keycap-background: #ffffff;
+    --keycap-background-hover: #f1f5f9;
+    --keycap-background-pressed: #e2e8f0;
+    --keycap-border: #cbd5e1;
+    --keycap-border-bottom: #94a3b8;
+    --keycap-text: #0f172a;
+}
+
+[data-bs-theme="dark"] {
+    --keyboard-background: #0f172a;
+    --keyboard-border: #283652;
+    --keyboard-toolbar-background: #131c2e;
+    --keyboard-toolbar-background-hover: #1e293b;
+    --keyboard-toolbar-background-selected: #25344f;
+    --keyboard-toolbar-text: #94a3b8;
+    --keyboard-toolbar-text-active: #f8fafc;
+    --keycap-background: #1b2740;
+    --keycap-background-hover: #253556;
+    --keycap-background-pressed: #2f436b;
+    --keycap-border: #2d3e5e;
+    --keycap-border-bottom: #090e1a;
+    --keycap-text: #f1f5f9;
+}
+
+/* Example chips */
+.chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--bd);
+    background-color: var(--card-sub);
+    color: var(--tx);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+}
+
+.chip:hover {
+    border-color: var(--c1);
+    background-color: var(--card);
+}
+
+.chip:active {
+    transform: scale(0.97);
+}
+
+.chip .katex {
+    font-size: 0.95em;
+}
+
+/* Color-coded factors u (blue) and v (red) */
+.u {
+    color: var(--c1) !important;
+    font-weight: 600;
+}
+
+.v {
+    color: var(--c2) !important;
+    font-weight: 600;
+}
+
+.c3-text {
+    color: var(--c3) !important;
+    font-weight: 600;
+}
+
+/* Steps & Result */
+.step {
+    background-color: var(--card);
+    border: 1px solid var(--bd);
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.65rem;
+}
+
+.step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background-color: var(--card-sub);
+    border: 1px solid var(--bd);
+    color: var(--c1);
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.step .h {
+    font-size: 0.85rem;
+    color: var(--mut);
+    font-weight: 500;
+}
+
+.step .m {
+    font-size: 1.05rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.25rem 0 0.1rem;
+}
+
+.step .m .katex {
+    font-size: 1.12em;
+}
+
+.step .note {
+    font-size: 0.85rem;
+    color: var(--mut);
+    margin-top: 0.25rem;
+}
+
+.res {
+    border-radius: 0.85rem;
+    padding: 0.95rem 1.1rem;
+    border: 2px solid var(--c3);
+    background-color: var(--res-ok-bg);
+}
+
+.res.bad,
+.res.err {
+    border-color: var(--c2);
+    background-color: var(--res-bad-bg);
+}
+
+.res.err {
+    color: var(--c2);
+    font-weight: 600;
+}
+
+.res-title {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+    color: var(--c3);
+    margin-bottom: 0.25rem;
+}
+
+.res.bad .res-title {
+    color: var(--c2);
+}
+
+.res-tex {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.res-tex .katex-display {
+    margin: 0.35rem 0;
+}
+
+.res-sub {
+    font-size: 0.9rem;
+    color: var(--tx);
+    margin-top: 0.25rem;
+}
+
+/* JSXGraph Board */
+.jxgbox {
+    background-color: var(--g-bg) !important;
+    border: 1px solid var(--bd) !important;
+    border-radius: 0.75rem !important;
+    width: 100%;
+    height: 420px;
+}
+
+.jxgbox .JXGtext {
+    color: var(--g-tick) !important;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif !important;
+    font-size: 11px !important;
+}
+
+.jxgbox svg text {
+    fill: var(--g-tick) !important;
+}
+
+.jxgbox .JXG_navigation_button {
+    color: var(--mut) !important;
+    border-radius: 4px;
+    padding: 2px 5px;
+}
+
+.jxgbox .JXG_navigation_button:hover {
+    background: var(--card-sub) !important;
+    color: var(--tx) !important;
+}
+
+.graph-sticky {
+    top: 1rem;
+    z-index: 10;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+#read {
+    min-height: 24px;
+    font-size: 0.875rem;
+    color: var(--tx);
+}
+
+/* Visualize Stage */
+#stage {
+    background-color: var(--card);
+    border: 1px solid var(--bd);
+    border-radius: 0.9rem;
+    padding: 1rem 1.15rem;
+}
+
+#sn {
+    color: var(--c1);
+    font-weight: 700;
+    margin-right: 6px;
+}
+
+#st {
+    font-weight: 600;
+}
+
+#sm {
+    position: relative;
+    min-height: 56px;
+    margin: 0.85rem 0;
+    font: 21px/1.5 "Cambria Math", Georgia, serif;
+    transition: height 0.5s;
+}
+
+#lay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    visibility: hidden;
+    white-space: pre-wrap;
+    pointer-events: none;
+}
+
+.tk {
+    position: absolute;
+    white-space: pre;
+}
+
+#sc {
+    color: var(--mut);
+    font-size: 0.875rem;
+    min-height: 20px;
+}
+
+.ctl {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 0.75rem;
+}
+
+.ctl button {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--bd);
+    background-color: var(--card-sub);
+    color: var(--tx);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ctl button:hover {
+    border-color: var(--c1);
+}
+
+.sdot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: var(--bd);
+    cursor: pointer;
+    display: inline-block;
+    margin-left: 3px;
+    transition: transform 0.3s;
+}
+
+.sdot.on {
+    background-color: var(--c1);
+    transform: scale(1.45);
+}
+
+#spd {
+    width: auto;
+    margin-left: auto;
+    background-color: var(--bg);
+    color: var(--tx);
+    border-color: var(--bd);
+}
+
+/* Responsive adjustments */
+@media (max-width: 991.98px) {
+    .graph-sticky {
+        position: static !important;
+    }
+    .jxgbox {
+        height: 340px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .jxgbox {
+        height: 290px;
+    }
+    math-field.math-input {
+        font-size: 1.08rem;
+        min-height: 46px;
+        padding: 5px 10px;
+    }
+    #sm {
+        font-size: 18px;
+    }
+}
