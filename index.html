@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="id" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Kalkulator Turunan dan Diferensiabilitas</title>
+
+        <!-- Terapkan tema tersimpan / preferensi sistem sebelum render agar tidak berkedip -->
+        <script>
+            (function () {
+                try {
+                    const saved = localStorage.getItem("theme");
+                    const dark =
+                        saved === "dark" ||
+                        ((!saved || saved === "auto") &&
+                            window.matchMedia("(prefers-color-scheme: dark)")
+                                .matches);
+                    document.documentElement.setAttribute(
+                        "data-bs-theme",
+                        dark ? "dark" : "light",
+                    );
+                } catch (e) {}
+            })();
+        </script>
+
+        <!-- Pustaka CSS Lokal (Bootstrap, Bootstrap Icons, KaTeX, JSXGraph, MathLive) -->
+        <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css" />
+        <link
+            rel="stylesheet"
+            href="vendor/bootstrap-icons/font/bootstrap-icons.min.css"
+        />
+        <link rel="stylesheet" href="vendor/katex/katex.min.css" />
+        <link rel="stylesheet" href="vendor/jsxgraph/jsxgraph.css" />
+        <link rel="stylesheet" href="vendor/mathlive/mathlive-fonts.css" />
+        <link rel="stylesheet" href="vendor/mathlive/mathlive-static.css" />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <!-- Header Aplikasi + Tombol Mode Terang/Gelap -->
+        <header class="app-header py-3 mb-3 mb-lg-4">
+            <div
+                class="container-xl d-flex flex-wrap align-items-center justify-content-between gap-2"
+            >
+                <div>
+                    <h1 class="h4 fw-bold mb-1">
+                        Kalkulator Turunan &amp; Diferensiabilitas
+                    </h1>
+                    <p class="small mb-0" style="color: var(--mut)">
+                        Polinomial, hasil kali, hasil bagi (derajat maks.
+                        2/faktor), dan fungsi potongan.
+                    </p>
+                </div>
+                <button
+                    type="button"
+                    id="theme-btn"
+                    class="btn btn-sm btn-outline-secondary rounded-pill px-3 d-inline-flex align-items-center gap-1"
+                    title="Ganti mode terang / gelap"
+                >
+                    <ii id="theme-ico" class="bi bi-moon-stars-fill"></ii>
+                    <span id="theme-lbl">Mode Gelap</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Tata Letak 2 Kolom di Desktop (lg+), 1 Kolom di HP -->
+        <main class="container-xl pb-5">
+            <div class="row g-3 g-lg-4 align-items-start">
+                <!-- Kolom Kiri: Input Rumus, Animasi Morph, Hasil & Daftar Langkah -->
+                <div class="col-12 col-lg-6">
+                    <div class="card app-card shadow-sm">
+                        <div class="card-body p-3 p-sm-4">
+                            <!-- Pilihan Mode Kalkulator -->
+                            <ul
+                                class="nav nav-pills nav-fill gap-2 mode-tabs mb-3"
+                                role="tablist"
+                            >
+                                <li class="nav-item" role="presentation">
+                                    <button
+                                        type="button"
+                                        class="nav-link active"
+                                        data-t="d"
+                                    >
+                                        Turunan f(x)
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button
+                                        type="button"
+                                        class="nav-link"
+                                        data-t="p"
+                                    >
+                                        Fungsi Potongan
+                                    </button>
+                                </li>
+                            </ul>
+
+                            <!-- Input Mode 1: Turunan f(x) -->
+                            <section id="sd">
+                                <label
+                                    for="fx"
+                                    class="form-label small fw-semibold mb-1"
+                                    style="color: var(--mut)"
+                                >
+                                    Masukkan fungsi f(x) =
+                                </label>
+                                <math-field
+                                    id="fx"
+                                    class="math-input"
+                                    smart-superscript="on"
+                                    math-virtual-keyboard-policy="auto"
+                                    >\frac{x+1}{x-2}</math-field
+                                >
+                                <div
+                                    class="form-text mt-1"
+                                    style="color: var(--mut)"
+                                >
+                                    Gunakan tombol <strong>Keyboard</strong> di bawah untuk pecahan &amp; pangkat.
+                                </div>
+                                <div
+                                    class="d-flex form-text flex-wrap gap-2 mt-2"
+                                    id="cd"
+                                >Preset:</div>
+                            </section>
+
+                            <!-- Input Mode 2: Fungsi Potongan -->
+                            <section id="sp" hidden>
+                                <div class="row g-2">
+                                    <div class="col-12 col-sm-6">
+                                        <label
+                                            for="f1"
+                                            class="form-label small fw-semibold mb-1"
+                                            style="color: var(--c1)"
+                                        >
+                                            f₁(x), untuk x &lt; a
+                                        </label>
+                                        <math-field
+                                            id="f1"
+                                            class="math-input"
+                                            smart-superscript="on"
+                                            math-virtual-keyboard-policy="auto"
+                                            >x^{2}</math-field
+                                        >
+                                    </div>
+                                    <div class="col-12 col-sm-6">
+                                        <label
+                                            for="f2"
+                                            class="form-label small fw-semibold mb-1"
+                                            style="color: var(--c2)"
+                                        >
+                                            f₂(x), untuk x &ge; a
+                                        </label>
+                                        <math-field
+                                            id="f2"
+                                            class="math-input"
+                                            smart-superscript="on"
+                                            math-virtual-keyboard-policy="auto"
+                                            >2x-1</math-field
+                                        >
+                                    </div>
+                                    <div class="col-12 col-sm-6 col-md-5">
+                                        <label
+                                            for="pa"
+                                            class="form-label small fw-semibold mb-1"
+                                            style="color: var(--mut)"
+                                        >
+                                            Titik sambung a =
+                                        </label>
+                                        <math-field
+                                            id="pa"
+                                            class="math-input"
+                                            smart-superscript="on"
+                                            math-virtual-keyboard-policy="auto"
+                                            >1</math-field
+                                        >
+                                    </div>
+                                </div>
+                                <div
+                                    class="d-flex form-text flex-wrap gap-2 mt-2"
+                                    id="cp"
+                                >Preset: </div>
+                            </section>
+
+                            <!-- Tombol Aksi Utama -->
+                            <div
+                                class="d-flex flex-wrap align-items-center gap-2 mt-3 pt-1"
+                            >
+                                <button
+                                    type="button"
+                                    id="go"
+                                    class="btn btn-primary fw-semibold px-4 d-inline-flex align-items-center gap-1"
+                                >
+                                    <i class="bi bi-calculator"></i> Hitung
+                                </button>
+                                <button
+                                    type="button"
+                                    id="viz"
+                                    class="btn btn-success fw-semibold px-3 d-inline-flex align-items-center gap-1"
+                                    disabled
+                                >
+                                    <i class="bi bi-stars"></i> Visualize
+                                </button>
+                                <button
+                                    type="button"
+                                    id="kb-btn"
+                                    class="btn btn-outline-secondary ms-sm-auto"
+                                    title="Buka atau tutup keyboard matematika virtual"
+                                >
+                                    <i<i class="bi bi-keyboard me-1"></i>Keyboard
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stage Animasi Morph Antar Tahap -->
+                    <section id="stage" class="shadow-sm mt-3" hidden>
+                        <div class="d-flex align-items-center">
+                            <span id="sn"></span>
+                            <span id="st"></span>
+                        </div>
+                        <div id="sm"><div id="lay"></div></div>
+                        <div id="sc"></div>
+                        <div class="ctl">
+                            <button type="button" id="pv" title="Sebelumnya">
+                                <i class="bi bi-skip-backward-fill"></i>
+                            </button>
+                            <button type="button" id="pl" title="Putar/Jeda">
+                                <i class="bi bi-pause-fill"></i>
+                            </button>
+                            <button type="button" id="nx" title="Berikutnya">
+                                <i class="bi bi-skip-forward-fill"></i>
+                            </button>
+                            <span id="sdots"></span>
+                            <select
+                                id="spd"
+                                class="form-select form-select-sm"
+                                title="Kecepatan animasi"
+                            >
+                                <option value="1.6">Lambat</option>
+                                <option value="1" selected>Normal</option>
+                                <option value=".6">Cepat</option>
+                            </select>
+                        </div>
+                    </section>
+
+                    <!-- Hasil Akhir & Daftar Langkah KaTeX -->
+                    <div id="out" class="mt-3"></div>
+                </div>
+
+                <!-- Kolom Kanan: Grafik Interaktif (Sticky di Desktop) -->
+                <div class="col-12 col-lg-6">
+                    <div
+                        class="card app-card shadow-sm sticky-lg-top graph-sticky"
+                    >
+                        <div
+                            class="card-header py-2 px-3 d-flex flex-wrap align-items-center justify-content-between gap-2"
+                        >
+                            <span class="fw-semibold small">
+                                <i class="bi bi-graph-up me-1"></i>Grafik
+                                Interaktif
+                            </span>
+                            <div
+                                id="g-legend"
+                                class="d-flex flex-wrap gap-3 small"
+                            ></div>
+                        </div>
+                        <div class="card-body p-2 p-sm-3">
+                            <div id="g" class="jxgbox"></div>
+                        </div>
+                        <div class="card-footer py-2 px-3">
+                            <div id="read" class="fw-medium"></div>
+                            <div class="small mt-1" style="color: var(--mut)">
+                                Geser kanvas untuk pan, atau tahan
+                                <kbd>Shift</kbd> + gulir untuk zoom.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Pustaka JS Lokal -->
+        <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+        <script src="vendor/anime/anime.umd.min.js"></script>
+        <script src="vendor/katex/katex.min.js"></script>
+        <script src="vendor/jsxgraph/jsxgraphcore.js"></script>
+        <script src="vendor/mathlive/mathlive.min.js"></script>
+
+        <!-- Modul Aplikasi (berurutan sesuai dependensi, kompatibel file:// & HTTP) -->
+        <script src="js/math-core.js"></script>
+        <script src="js/parser.js"></script>
+        <script src="js/calculator.js"></script>
+        <script src="js/graph.js"></script>
+        <script src="js/visualizer.js"></script>
+        <script src="js/app.js"></script>
+    </body>
+</html>
